@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus - Real-Time Chat</title>
+    <link rel="stylesheet" href="/static/css/core.css?v=3" />
+    <link rel="stylesheet" href="/static/css/components.css?v=6" />
+    <link rel="stylesheet" href="/static/css/app.css?v=3" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div id="auth-overlay" class="auth-container">
+      <div class="auth-card">
+        <h2 id="auth-title">Welcome to Nexus</h2>
+        <form id="auth-form">
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              id="username"
+              required
+              placeholder="Enter username"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              required
+              placeholder="Enter password"
+            />
+          </div>
+          <button type="submit" id="auth-button">Login</button>
+        </form>
+        <div class="auth-toggle">
+          <span id="toggle-auth">Don't have an account? Register</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Nexus</h3>
+        </div>
+        <div class="room-list" id="room-list"></div>
+        <div class="sidebar-footer">
+          <button id="create-room-btn" class="btn-glass">+ Create Room</button>
+          <button id="private-chat-btn" class="btn-glass mt-sm">
+            + Start Private Chat
+          </button>
+          <div class="settings-wrapper mt-sm">
+            <button id="settings-btn" class="btn-glass settings-btn">
+              <i data-lucide="settings" class="icon-sm"></i>
+            </button>
+            <div id="settings-dropdown" class="settings-dropdown hidden">
+              <button
+                id="settings-logout-btn"
+                class="room-menu-item room-menu-item-danger"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <div>
+            <h2 id="current-room-name">Select a room</h2>
+            <p id="room-status" class="status-text"></p>
+            <p id="typing-status" class="typing-status"></p>
+          </div>
+          <div id="connection-status" class="status-text-sm">Offline</div>
+          <button id="add-member-btn" class="btn-transparent hidden">
+            Add Member
+          </button>
+        </header>
+
+        <div class="messages-container" id="messages"></div>
+
+        <div class="chat-input-container">
+          <form id="chat-form" class="input-wrapper">
+            <input
+              type="text"
+              id="message-input"
+              placeholder="Type a message..."
+              autocomplete="off"
+            />
+            <button type="submit">
+              <i data-lucide="send" class="icon-sm"></i>
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <div id="members-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="members-modal-title">Members</h3>
+          <button id="members-modal-close" class="modal-close">&times;</button>
+        </div>
+        <ul id="members-list" class="members-list"></ul>
+      </div>
+    </div>
+
+    <script type="module" src="/static/js/main.js?v=6"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

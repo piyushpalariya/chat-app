@@ -1,0 +1,4 @@
+app/__pycache__/
+chat_app.db
+.env
+__pycache__/
